@@ -1,4 +1,5 @@
 using System;
+using GitLabApiClient.Internal.Http.Serialization;
 using Newtonsoft.Json;
 
 namespace GitLabApiClient.Models
@@ -9,6 +10,7 @@ namespace GitLabApiClient.Models
         public int AccessLevel { get; set; }
 
         [JsonProperty("expires_at")]
-        public DateTime ExpiresAt { get; set; }
+        [JsonConverter(typeof(TolerantNullableDateTimeConverter))]
+        public DateTime? ExpiresAt { get; set; }
     }
 }
