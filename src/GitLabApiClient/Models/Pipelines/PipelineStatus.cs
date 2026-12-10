@@ -26,6 +26,10 @@ namespace GitLabApiClient.Models.Pipelines
         [EnumMember(Value = "manual")]
         Manual,
         [EnumMember(Value = "waiting_for_resource")]
-        WaitingForResource
+        WaitingForResource,
+        [EnumMember(Value = "canceling")]
+        Canceling,
+        [EnumMember(Value = "waiting_for_callback")]
+        WaitingForCallback
     }
 }

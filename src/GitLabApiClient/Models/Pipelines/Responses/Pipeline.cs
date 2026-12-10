@@ -1,4 +1,5 @@
 using System;
+using GitLabApiClient.Internal.Http.Serialization;
 using Newtonsoft.Json;
 
 namespace GitLabApiClient.Models.Pipelines.Responses
@@ -9,7 +10,8 @@ namespace GitLabApiClient.Models.Pipelines.Responses
         public long Id { get; set; }
 
         [JsonProperty("status")]
-        public PipelineStatus Status { get; set; }
+        [JsonConverter(typeof(TolerantNullablePipelineStatusConverter))]
+        public PipelineStatus? Status { get; set; }
 
         [JsonProperty("ref")]
         public string Ref { get; set; }
