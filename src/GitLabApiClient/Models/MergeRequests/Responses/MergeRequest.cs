@@ -63,6 +63,10 @@ namespace GitLabApiClient.Models.MergeRequests.Responses
         [JsonProperty("closed_at")]
         public DateTime? ClosedAt { get; set; }
 
+        // Set when the merge request was merged. GitLab leaves closed_at empty for a merged one.
+        [JsonProperty("merged_at")]
+        public DateTime? MergedAt { get; set; }
+
         [JsonProperty("closed_by")]
         public ClosedBy ClosedBy { get; set; }
 
